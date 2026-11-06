@@ -4,6 +4,7 @@ html,
 body,
 #root {
   height: 100%;
+  overflow: hidden;
 }
 
 body {
@@ -13,12 +14,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
 }
 
 #root {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
 }
