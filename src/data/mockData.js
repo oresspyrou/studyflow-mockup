@@ -2,7 +2,6 @@ export const initialCourses = [
   {
     id: "calc2",
     name: "Calculus II",
-    emoji: "📐",
     difficulty: 4,
     daysUntilExam: 3,
     lastQuizScore: 52,
@@ -13,7 +12,6 @@ export const initialCourses = [
   {
     id: "db",
     name: "Databases",
-    emoji: "🗄️",
     difficulty: 3,
     daysUntilExam: 10,
     lastQuizScore: 78,
@@ -24,7 +22,6 @@ export const initialCourses = [
   {
     id: "mkt",
     name: "Marketing 101",
-    emoji: "📣",
     difficulty: 2,
     daysUntilExam: 14,
     lastQuizScore: 85,
@@ -35,7 +32,6 @@ export const initialCourses = [
   {
     id: "stats",
     name: "Statistics",
-    emoji: "📊",
     difficulty: 4,
     daysUntilExam: 6,
     lastQuizScore: 61,

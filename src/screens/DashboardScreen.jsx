@@ -29,10 +29,10 @@ export default function DashboardScreen({ courses, onJitterCourse, onStartSessio
   }
 
   return (
-    <div className="h-full flex flex-col p-5 pt-12 gap-4 bg-gray-50">
+    <div className="h-full flex flex-col p-5 pt-12 gap-5 bg-white">
       <div>
-        <h1 className="text-xl font-bold text-gray-900">Hey there 👋</h1>
-        <p className="text-sm text-gray-500">Here's your study forecast for today.</p>
+        <h1 className="text-xl font-semibold text-gray-900 tracking-tight">Hey there</h1>
+        <p className="text-sm text-gray-400">Here's your study forecast for today.</p>
       </div>
 
       <RiskCard atRisk={atRisk} onRefresh={handleRefresh} refreshing={refreshing} />

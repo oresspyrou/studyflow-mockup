@@ -20,7 +20,6 @@ export function getRecommendedSession(course) {
   return {
     courseId: course.id,
     courseName: course.name,
-    emoji: course.emoji,
     format,
     duration,
     timeOfDay,
@@ -35,7 +34,6 @@ export function shuffleRecommendation(course) {
   return {
     courseId: course.id,
     courseName: course.name,
-    emoji: course.emoji,
     format,
     duration,
     timeOfDay,

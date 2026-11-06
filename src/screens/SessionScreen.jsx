@@ -1,9 +1,16 @@
+import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import CourseIcon from "../components/CourseIcon";
+
 export default function SessionScreen({ session, onComplete, onBack }) {
   if (!session) {
     return (
-      <div className="h-full flex flex-col items-center justify-center p-6 text-center text-gray-400">
+      <div className="h-full flex flex-col items-center justify-center p-6 text-center text-gray-400 bg-white">
         <p>No session selected.</p>
-        <button onClick={onBack} className="mt-4 text-violet-600 text-sm font-medium">
+        <button
+          onClick={onBack}
+          className="mt-4 text-sm font-medium"
+          style={{ color: "#6250d6" }}
+        >
           Back to Dashboard
         </button>
       </div>
@@ -11,22 +18,33 @@ export default function SessionScreen({ session, onComplete, onBack }) {
   }
 
   return (
-    <div className="h-full flex flex-col p-6 pt-12">
-      <button onClick={onBack} className="text-sm text-gray-400 mb-6 self-start">
-        ← Back
+    <div className="h-full flex flex-col p-6 pt-12 bg-white">
+      <button
+        onClick={onBack}
+        className="flex items-center gap-1 text-sm text-gray-400 mb-8 self-start"
+      >
+        <ArrowLeft size={16} />
+        Back
       </button>
 
-      <div className="text-5xl mb-3">{session.emoji}</div>
-      <h1 className="text-xl font-bold text-gray-900 mb-1">{session.courseName}</h1>
-      <p className="text-sm text-gray-500 mb-6">
+      <div
+        className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
+        style={{ backgroundColor: "#f3f4f6" }}
+      >
+        <CourseIcon courseId={session.courseId} size={24} className="text-gray-600" />
+      </div>
+      <h1 className="text-xl font-semibold text-gray-900 tracking-tight mb-1">
+        {session.courseName}
+      </h1>
+      <p className="text-sm text-gray-400 mb-8">
         {session.format} · {session.duration} min · {session.timeOfDay}
       </p>
 
-      <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden mb-8">
+      <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden mb-8">
         <div className="h-full w-2/3" style={{ backgroundColor: "#3987e5" }} />
       </div>
 
-      <p className="text-sm text-gray-500 mb-8">
+      <p className="text-sm text-gray-500 mb-8 leading-relaxed">
         Focus on this session's {session.format.toLowerCase()} until the timer
         ends, then mark it complete to update your study plan.
       </p>
@@ -34,8 +52,10 @@ export default function SessionScreen({ session, onComplete, onBack }) {
       <div className="flex-1" />
       <button
         onClick={onComplete}
-        className="w-full py-3 rounded-xl bg-emerald-600 text-white font-semibold active:scale-[0.98] transition-transform"
+        className="w-full flex items-center justify-center gap-2 py-3 rounded-lg text-white font-medium active:scale-[0.98] transition-transform"
+        style={{ backgroundColor: "#6250d6" }}
       >
+        <CheckCircle2 size={18} />
         Mark Session Complete
       </button>
     </div>
