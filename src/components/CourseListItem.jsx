@@ -20,8 +20,8 @@ export default function CourseListItem({ course, expanded, onToggle }) {
       </div>
       <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
         <div
-          className="h-full bg-violet-500"
-          style={{ width: `${progressPct}%` }}
+          className="h-full"
+          style={{ width: `${progressPct}%`, backgroundColor: "#3987e5" }}
         />
       </div>
       <p className="text-xs text-gray-400 mt-1">

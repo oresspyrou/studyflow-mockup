@@ -23,7 +23,7 @@ export default function SessionScreen({ session, onComplete, onBack }) {
       </p>
 
       <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden mb-8">
-        <div className="h-full bg-violet-500 w-2/3" />
+        <div className="h-full w-2/3" style={{ backgroundColor: "#3987e5" }} />
       </div>
 
       <p className="text-sm text-gray-500 mb-8">

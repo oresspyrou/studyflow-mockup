@@ -10,9 +10,9 @@ export function computeRiskScore(course) {
 }
 
 export function riskLabel(score) {
-  if (score > 70) return { label: "High Risk", color: "red" };
-  if (score > 40) return { label: "Medium Risk", color: "amber" };
-  return { label: "Low Risk", color: "green" };
+  if (score > 70) return { label: "High Risk", color: "critical" };
+  if (score > 40) return { label: "Medium Risk", color: "warning" };
+  return { label: "Low Risk", color: "good" };
 }
 
 export function getMostAtRiskCourse(courses) {
