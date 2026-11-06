@@ -64,7 +64,6 @@ src/
 ## Team
 
 - Orestis Spyrou
-- _(add any teammates here — this was submitted as group work)_
 
 ## Roadmap
 
