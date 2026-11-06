@@ -37,8 +37,8 @@ export default function SettingsScreen({ onReset }) {
           style={{ backgroundColor: notifications ? "#6250d6" : "#e5e7eb" }}
         >
           <span
-            className={`absolute top-0.5 w-5 h-5 bg-white rounded-full transition-transform ${
-              notifications ? "translate-x-5" : "translate-x-0.5"
+            className={`absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full transition-transform ${
+              notifications ? "translate-x-5" : ""
             }`}
           />
         </button>
