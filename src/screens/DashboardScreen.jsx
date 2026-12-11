@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import RiskCard from "../components/RiskCard";
 import RecommendationCard from "../components/RecommendationCard";
-import { getMostAtRiskCourse, jitterCourse } from "../logic/riskModel";
+import RiskBadge from "../components/RiskBadge";
+import { getMostAtRiskCourse, jitterCourse, computeRiskScore, riskLabel } from "../logic/riskModel";
 import { getRecommendedSession, shuffleRecommendation } from "../logic/recommender";
 
 export default function DashboardScreen({ courses, onJitterCourse, onStartSession }) {
@@ -41,6 +42,27 @@ export default function DashboardScreen({ courses, onJitterCourse, onStartSessio
         onStart={() => onStartSession(activeRecommendation)}
         onShuffle={handleShuffle}
       />
+
+      <div>
+        <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wide mb-2">
+          All Courses
+        </h3>
+        <div className="flex flex-col gap-1.5">
+          {courses.map((course) => {
+            const score = computeRiskScore(course);
+            const { label, color } = riskLabel(score);
+            return (
+              <div
+                key={course.id}
+                className="flex items-center justify-between py-2 px-3 rounded-lg bg-gray-50 border border-gray-100"
+              >
+                <span className="text-sm text-gray-700 font-medium">{course.name}</span>
+                <RiskBadge label={label} color={color} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }

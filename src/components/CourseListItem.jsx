@@ -1,11 +1,17 @@
 import { computeRiskScore, riskLabel } from "../logic/riskModel";
+import { getRecommendedSession } from "../logic/recommender";
 import RiskBadge from "./RiskBadge";
 import CourseIcon from "./CourseIcon";
 
-export default function CourseListItem({ course, expanded, onToggle }) {
+export default function CourseListItem({ course, expanded, onToggle, onStartSession }) {
   const score = computeRiskScore(course);
   const { label, color } = riskLabel(score);
   const progressPct = Math.round((course.topicsCovered / course.topicsTotal) * 100);
+
+  function handleStartSession(e) {
+    e.stopPropagation();
+    onStartSession(getRecommendedSession(course));
+  }
 
   return (
     <button
@@ -36,6 +42,15 @@ export default function CourseListItem({ course, expanded, onToggle }) {
           <p>Last quiz score: {course.lastQuizScore}%</p>
           <p>Hours studied this week: {course.hoursStudiedThisWeek}h</p>
           <p className="text-gray-400">Risk score: {score}</p>
+          {onStartSession && (
+            <button
+              onClick={handleStartSession}
+              className="mt-2 w-full py-2 rounded-lg text-white text-xs font-medium active:scale-[0.98] transition-transform"
+              style={{ backgroundColor: "#6250d6" }}
+            >
+              Start Session
+            </button>
+          )}
         </div>
       )}
     </button>
